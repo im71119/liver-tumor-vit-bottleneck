@@ -2,7 +2,7 @@
 
 Artifacts for the paper *Adding a Self-Attention Bottleneck to nnU-Net for Liver Tumor Segmentation: A Reproducible Protocol and a Same-Case Test on LiTS*.
 
-The paper compares nnU-Net with the same nnU-Net carrying a multi-head self-attention block in its bottleneck, on a case-level split of the LiTS training set. The hybrid arm also carries additive attention gates on the five skip connections, which is why the per-case files label it `Hybrid nnU-Net (ViT+gates)` and why `figures/architecture.png` draws both changes. The headline result is a null one: no tumor-Dice difference survives correction for the number of tests, one liver-Dice difference does, and the hybrid produced fewer false-positive components in every setting counted.
+The paper compares nnU-Net with the same nnU-Net carrying a multi-head self-attention block in its bottleneck, on a case-level split of the LiTS training set. The paper's architecture figure (`figures/architecture.png`) draws the hybrid as a Transformer bottleneck plus additive attention gates on the five skip connections, and the per-case files label the arm `Hybrid nnU-Net (ViT+gates)`. The headline result is a null one: no tumor-Dice difference survives correction for the number of tests, one liver-Dice difference does, and the hybrid produced fewer false-positive components in every setting counted.
 
 This repository holds the case split, the per-case results of the comparison that could be paired, and the script that recomputes the paper's statistics from those results.
 
@@ -15,11 +15,11 @@ This repository holds the case split, the per-case results of the comparison tha
 | `results/single_model_test_per_case_6conn.csv` | The same rows plus the same counts under a six-connectivity component definition. |
 | `scripts/paired_tests.py` | Recomputes the paper's paired tests from the per-case file: mean and median paired difference, paired bootstrap 95% confidence interval, Wilcoxon signed-rank p, win/tie/loss counts, and the Holm adjustment over the ten tests the paper reports. |
 | `scripts/make_figures.py` | Rebuilds the two data figures of the paper (per-case Dice distributions and the paired scatter) from `results/single_model_test_per_case.csv`. Needs matplotlib. |
-| `figures/` | The five figures of the paper as submitted: the architecture, the two figures rebuilt by `make_figures.py`, the lesion and false-positive counts, and the case overlays. |
+| `figures/` | The five figures of the paper: the architecture, the two figures rebuilt by `make_figures.py`, the lesion and false-positive counts, and the case overlays. |
 
 ## What is not here, and why
 
-- **The training code.** Both arms are trained with an nnU-Net-derived trainer: the baseline is a subclass of nnU-Net's trainer that fixes the epoch budget, and the hybrid wraps the bottleneck of nnU-Net's PlainConvUNet in a Transformer encoder and adds attention gates to the skip connections. That code is not in this repository. It exists as a private Kaggle dataset in the authors' account and is not published. Nothing in the paper depends on it being public, but a reader who wants to retrain will have to write it from the description in Section 3 of the paper, and we would rather say that plainly than imply the code is here.
+- **The training code.** Both arms are trained with an nnU-Net-derived trainer: the baseline is a subclass of nnU-Net's trainer that fixes the epoch budget, and the hybrid wraps the bottleneck of nnU-Net's PlainConvUNet in a Transformer encoder and adds attention gates to the skip connections. That code is not in this repository, and nothing here should be read as implying that it is. Nothing in the paper depends on it being public, but a reader who wants to retrain will have to write it from the description in Section 3 of the paper, and we would rather say that plainly than imply the code is here.
 - **The scoring script that produced the per-case files.** It is not published either. The per-case files it produced are published in full for the 26 test cases.
 - **Per-case files for the other comparisons.** The paper also reports out-of-fold comparisons over the 61 development cases of folds 1 to 3, and ensemble comparisons on the test set. Those per-case files are not released here. That is why the false-positive claim is tested only at the single-model level in the paper: the ensemble rows could not be paired, and the paper says so.
 
