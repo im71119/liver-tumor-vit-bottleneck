@@ -2,7 +2,7 @@
 
 Artifacts for the paper *Adding a Self-Attention Bottleneck to nnU-Net for Liver Tumor Segmentation: A Reproducible Protocol and a Same-Case Test on LiTS*.
 
-The paper compares nnU-Net with the same nnU-Net carrying a multi-head self-attention block in its bottleneck, on a case-level split of the LiTS training set. The paper's architecture figure (`figures/architecture.png`) draws the hybrid as a Transformer bottleneck plus additive attention gates on the five skip connections, and the per-case files label the arm `Hybrid nnU-Net (ViT+gates)`. The headline result is a null one: no tumor-Dice difference survives correction for the number of tests, one liver-Dice difference does, and the hybrid produced fewer false-positive components in every setting counted.
+The paper compares nnU-Net with the same nnU-Net carrying a multi-head self-attention block in its bottleneck, on a case-level split of the LiTS training set. The hybrid replaces the bottleneck of nnU-Net's PlainConvUNet with a Transformer encoder and multiplies each of the five shallow skip connections by an additive attention gate gated by the Transformer output, which is what the per-case files label `Hybrid nnU-Net (ViT+gates)` and what `figures/architecture.png` draws. The headline result is a null one: no tumor-Dice difference survives correction for the number of tests, one liver-Dice difference does, and the hybrid produced fewer false-positive components in every setting counted.
 
 This repository holds the case split, the per-case results of the comparison that could be paired, and the script that recomputes the paper's statistics from those results.
 
